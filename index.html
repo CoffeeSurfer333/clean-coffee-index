@@ -262,7 +262,7 @@ const BRANDS=[
 {id:"balance",name:"Balance Coffee",url:"https://balancecoffee.co.uk",level:"pub",lab:"ACCREDIA-accredited lab (Europe)",tests:"500+ pesticides, mould, ochratoxin A, aflatoxins, acrylamide, heavy metals",tags:[],tagText:["UK roaster","Not certified organic"],note:"Results page shows the most recent batch tested.",source:"https://balancecoffee.co.uk/pages/mould-and-pesticides-independent-laboratory-test-result"},
 {id:"lovegrown",name:"Love Grown",url:"https://lovegrown.com",level:"cert",lab:"Clean Label Project Certified",tests:"200+ contaminants, including heavy metals and pesticide residues (per brand)",tags:["decaf","lowacid"],tagText:["Decaf available","Low-acid: brand says pH 5.5"],note:"First coffee brand to earn Clean Label Project Certification (brand says).",source:"https://lovegrown.com/pages/love-grown-coffee-clp"},
 {id:"fabula",name:"Fabula Coffee",url:"https://fabulacoffee.com",level:"says",lab:"Independent labs (not named on the page we checked)",tests:"350+ substances, including mold and mycotoxins (brand says)",tags:["organic","lowacid"],tagText:["USDA Organic","Low-acid (brand says)"],note:"Brand offers to send its lab reports on request.",source:"https://fabulacoffee.com/pages/our-coffee"},
-{id:"lifeboost",name:"Lifeboost Coffee",url:"https://lifeboostcoffee.com",level:"says",lab:"Third-party lab (not named on the page we checked)",tests:"Mold, mycotoxins, pesticides and chemicals, every batch (brand says)",tags:["organic","lowacid"],tagText:["USDA Organic","Low-acid (brand says)"],note:"",source:"https://get.lifeboostcoffee.com/toxin-tested-coffee"},
+{id:"lifeboost",name:"Lifeboost Coffee",url:"https://lifeboostcoffee.com",aff:"https://lifeboostcoffeellc.pxf.io/X4bjby",level:"says",lab:"Third-party lab (not named on the page we checked)",tests:"Mold, mycotoxins, pesticides and chemicals, every batch (brand says)",tags:["organic","lowacid"],tagText:["USDA Organic","Low-acid (brand says)"],note:"",source:"https://get.lifeboostcoffee.com/toxin-tested-coffee"},
 {id:"freshroasted",name:"Fresh Roasted Coffee",url:"https://www.freshroastedcoffee.com",level:"says",lab:"Certified third-party food safety lab (brand says)",tests:"Mold, mycotoxins and pesticides",tags:["organic"],tagText:["USDA Organic","Espresso capsules and cold brew in tested line"],note:"Only coffees in its tested collection are covered.",source:"https://www.freshroastedcoffee.com/collections/mold-mycotoxin-tested"}
 ];
 const LEVEL={pub:["b-pub","Report published"],cert:["b-cert","Third-party certified"],says:["b-says","Brand says tested"]};
@@ -279,9 +279,10 @@ function card(b){
   <div class="tags">${b.tagText.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
   ${b.note?`<p class="note">${b.note}</p>`:""}
   <div class="actions">
-   <a class="pill pill-dark" href="${b.url}" target="_blank" rel="sponsored noopener">Visit roaster</a>
+   <a class="pill pill-dark" href="${b.aff||b.url}" target="_blank" rel="sponsored noopener">Visit roaster</a>
    <a class="pill pill-light" href="${b.source}" target="_blank" rel="noopener">See lab proof</a>
   </div>
+  ${b.aff?`<p class="note" style="margin:12px 0 0;color:var(--sub)">Affiliate link: we may earn a commission if you buy.</p>`:""}
   <p class="checked">Checked Nov 2026</p>
  </article>`;
 }
